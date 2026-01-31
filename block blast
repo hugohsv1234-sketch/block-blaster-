@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Block Blast Clone</title>
+  <style>
+    /* Grundlayout für das Spielfeld */
+    #board { display: grid; grid-template-columns: repeat(10, 40px); gap: 2px; }
+    .cell { width: 40px; height: 40px; border: 1px solid #444; }
+    #pieces { margin-top: 20px; display: flex; gap: 10px; }
+    .piece { width: 40px; height: 40px; background: orange; cursor: grab; }
+  </style>
+</head>
+<body>
+  <h1>Block Blast Clone</h1>
+  <div id="board"></div>
+  <div id="pieces"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
+const board = document.getElementById("board");
+const pieces = document.getElementById("pieces");
+let grid = [];
+
+// Spielbrett erzeugen
+for (let r = 0; r < 10; r++) {
+  grid[r] = [];
+  for (let c = 0; c < 10; c++) {
+    const cell = document.createElement("div");
+    cell.className = "cell";
+    board.appendChild(cell);
+    grid[r][c] = cell;
+  }
+}
+
+// Beispielblock erzeugen
+function spawnPiece() {
+  const piece = document.createElement("div");
+  piece.className = "piece";
+  piece.draggable = true;
+  pieces.appendChild(piece);
+
+  piece.addEventListener("dragstart", (e) => {
+    e.dataTransfer.setData("text/plain", "block");
+  });
+}
+
+spawnPiece();
